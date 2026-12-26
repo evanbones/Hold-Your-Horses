@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "cart",
+  "key": {
+    "I": "#c:ingots/iron",
+    "P": "minecraft:dark_oak_planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "P P",
+    "PPP",
+    "SIS"
+  ],
+  "result": {
+    "id": "hold_your_horses:dark_oak_cart"
+  }
+}

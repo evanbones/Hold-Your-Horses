@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.evandev.hold_your_horses.mixin",
+  "plugin": "com.evandev.hold_your_horses.mixin.HoldYourHorsesMixinPlugin",
+  "compatibilityLevel": "JAVA_${java_version}",
+  "mixins": [
+    "AbstractHorseMixin",
+    "BodyRotationControlMixin",
+    "EntityMixin",
+    "LivingEntityAccessor",
+    "MobMixin",
+    "MoveControlMixin",
+    "WaterAvoidingRandomStrollGoalMixin"
+  ],
+  "client": [
+    "client.HorseModelMixin",
+    "client.LivingEntityRendererMixin",
+    "client.LocalPlayerMixin",
+    "client.LocalPlayerViewMixin"${render_state_mixins}
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

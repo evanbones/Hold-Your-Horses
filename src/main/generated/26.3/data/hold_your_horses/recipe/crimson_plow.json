@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "plow",
+  "key": {
+    "H": "#minecraft:hoes",
+    "I": "#c:ingots/iron",
+    "P": "minecraft:crimson_planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "S S",
+    "PPP",
+    "IHI"
+  ],
+  "result": {
+    "id": "hold_your_horses:crimson_plow"
+  }
+}

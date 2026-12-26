@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "plow",
+  "key": {
+    "H": {
+      "tag": "minecraft:hoes"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "P": {
+      "item": "minecraft:dark_oak_planks"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "S S",
+    "PPP",
+    "IHI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "hold_your_horses:dark_oak_plow"
+  }
+}
