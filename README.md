@@ -5,16 +5,26 @@
 
 **Hold Your Horses** adds carts, wagons and plows for your horses to pull, and makes riding them feel more natural!
 
+![A plow, wagon and cart, each hitched to a horse](https://raw.githubusercontent.com/evanbones/Hold-Your-Horses/stonecutter/images/vehicles.png)
+
 ## Vehicles
 
 * **Cart**: carries up to two chests and a rider.
 * **Wagon**: seats two, with room for a mob in the back.
 * **Plow**: tills the ground behind the horse and can hold a chest.
 
+![A horse pulling a cart loaded with a double chest](https://raw.githubusercontent.com/evanbones/Hold-Your-Horses/stonecutter/images/cart.png) 
+
+![A player driving a covered wagon](https://raw.githubusercontent.com/evanbones/Hold-Your-Horses/stonecutter/images/wagon.png)
+
+![A player plowing a strip of farmland](https://raw.githubusercontent.com/evanbones/Hold-Your-Horses/stonecutter/images/plow.png)
+
 Use a vehicle on a tamed horse, donkey or mule to hitch it. Sneak and use it with an empty hand to unhitch it, and again
 to hitch it back up. Sneak and use a chest on a vehicle to load it.
 
 Every vehicle comes in all vanilla wood types, including Pale Oak (26.1+) and Poplar (26.3+).
+
+![Wagons, carts and plows in different wood types](https://raw.githubusercontent.com/evanbones/Hold-Your-Horses/stonecutter/images/wood_types.png)
 
 ## Horses
 
@@ -23,6 +33,12 @@ Every vehicle comes in all vanilla wood types, including Pale Oak (26.1+) and Po
 * New walking, trotting, galloping, and jumping animations.
 * Steering, trotting, rearing, and each part of the animations can be turned off separately in the config.
 * Optional fixed speed and jump strength for every horse, donkey, and mule.
+
+![A player galloping on a horse](https://raw.githubusercontent.com/evanbones/Hold-Your-Horses/stonecutter/images/gallop.png) 
+
+![A horse rearing with its rider](https://raw.githubusercontent.com/evanbones/Hold-Your-Horses/stonecutter/images/rear.png) 
+
+![A horse jumping over a fence](https://raw.githubusercontent.com/evanbones/Hold-Your-Horses/stonecutter/images/jump.png)
 
 Everything can be changed in `config/hold_your_horses.json`, or in game with [YACL](https://modrinth.com/mod/yacl)
 installed.
