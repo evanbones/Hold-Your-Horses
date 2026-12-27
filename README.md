@@ -3,7 +3,7 @@
 <a href='https://fabricmc.net'><img alt="fabric" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/fabric_vector.svg"></a>
 <a href='https://neoforged.net/'><img alt="neoforge" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/neoforge_vector.svg"></a> <a href='https://www.youtube.com/watch?v=EvAhPPejzBQ'><img alt="bailey" height="56" src="https://raw.githubusercontent.com/Kayladillo/myimagehub/12ee0de5f2f6dc74d6f3327516517b90c9ffd7b5/cozy.svg"></a>
 
-**Hold Your Horses** adds carts, wagons and plows for your horses to pull, and makes riding them feel more natural!
+Hold Your Horses adds carts, wagons and plows for your horses to pull, and makes riding them feel more natural!
 
 ![A plow, wagon and cart, each hitched to a horse](https://raw.githubusercontent.com/evanbones/Hold-Your-Horses/stonecutter/images/vehicles.png)
 
