@@ -7,6 +7,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 //? if >=26.1 {
 /*import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.block.BlockModelResolver;
 import net.minecraft.client.renderer.block.model.BlockDisplayContext;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -29,6 +30,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.Block;
@@ -54,11 +56,17 @@ public class VehicleRenderer extends EntityRenderer<HitchedVehicle> {
     private static final float GROUND = 1.501F;
     private static final float BARREL_SCALE = 0.875F;
     private static final double SHAFT_HEIGHT = 0.875;
+    private static final double CROSSBAR_HEIGHT = 0.625;
+    private static final double CROSSBAR_BEHIND = 0.9375;
+    private static final float TOOL_LEAN = 15.0F;
+    private static final float TOOL_DROP = 0.25F;
+    private static final float TOOL_SCALE = 0.8F;
 
     private final VehicleModel model;
     //? if >=26.1 {
-    //private final BlockModelResolver blockModels;
-    //?} else {
+    /*private final BlockModelResolver blockModels;
+    private final ItemModelResolver itemModels;
+    *///?} else {
     private final VehicleRenderState state = new VehicleRenderState();
     private final Map<BlockState, BlockEntity> chestEntities = new HashMap<>();
     private Level chestLevel;
@@ -68,8 +76,10 @@ public class VehicleRenderer extends EntityRenderer<HitchedVehicle> {
         super(context);
         this.model = new VehicleModel(kind, context.bakeLayer(VehicleModels.layer(kind)));
         this.shadowRadius = 0.9F;
-        //? if >=26.1
-        //this.blockModels = context.getBlockModelResolver();
+        //? if >=26.1 {
+        /*this.blockModels = context.getBlockModelResolver();
+        this.itemModels = context.getItemModelResolver();
+        *///?}
     }
 
     //? if >=26.1 {
@@ -96,6 +106,11 @@ public class VehicleRenderer extends EntityRenderer<HitchedVehicle> {
             public void chest(int slot) {
                 state.chests[slot].submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
             }
+
+            @Override
+            public void tool() {
+                state.tool.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
+            }
         });
         super.submit(state, poseStack, collector, camera);
     }
@@ -112,6 +127,11 @@ public class VehicleRenderer extends EntityRenderer<HitchedVehicle> {
             @Override
             public void chest(int slot) {
                 drawChest(vehicle.level(), state.chests[slot], poseStack, buffers, light);
+            }
+
+            @Override
+            public void tool() {
+                Minecraft.getInstance().getItemRenderer().renderStatic(state.tool, ItemDisplayContext.NONE, light, OverlayTexture.NO_OVERLAY, poseStack, buffers, vehicle.level(), vehicle.getId());
             }
         });
         super.render(vehicle, entityYaw, partialTick, poseStack, buffers, light);
@@ -184,6 +204,10 @@ public class VehicleRenderer extends EntityRenderer<HitchedVehicle> {
             state.horseTilt = HorseTilt.of(horse, partialTick);
         }
 
+        //? if >=26.1 {
+        //itemModels.updateForNonLiving(state.tool, vehicle.tool(), ItemDisplayContext.NONE, vehicle);
+        //?} else
+        state.tool = vehicle.tool();
         for (int slot = 0; slot < vehicle.kind.chests.size(); slot++) {
             BlockState chest = chestState(vehicle, slot);
             state.barrels[slot] = chest != null && chest.getBlock() instanceof BarrelBlock;
@@ -235,7 +259,21 @@ public class VehicleRenderer extends EntityRenderer<HitchedVehicle> {
             output.chest(slot);
             poseStack.popPose();
         }
+        if (!state.tool.isEmpty()) drawTools(poseStack, output);
         poseStack.popPose();
+    }
+
+    private static void drawTools(PoseStack poseStack, Output output) {
+        for (int side = -1; side <= 1; side++) {
+            poseStack.pushPose();
+            poseStack.translate(side, CROSSBAR_HEIGHT, CROSSBAR_BEHIND);
+            poseStack.mulPose(Axis.XP.rotationDegrees(-TOOL_LEAN));
+            poseStack.translate(0.0F, -TOOL_DROP, 0.0F);
+            poseStack.mulPose(Axis.ZP.rotationDegrees(-135.0F));
+            poseStack.scale(TOOL_SCALE, TOOL_SCALE, TOOL_SCALE);
+            output.tool();
+            poseStack.popPose();
+        }
     }
 
     private static void drawHitch(VehicleRenderState state, PoseStack poseStack, Output output) {
@@ -278,5 +316,7 @@ public class VehicleRenderer extends EntityRenderer<HitchedVehicle> {
         void model(VehicleModel.Pose pose);
 
         void chest(int slot);
+
+        void tool();
     }
 }

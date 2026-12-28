@@ -10,12 +10,15 @@ Hold Your Horses adds carts, wagons and plows for your horses to pull, and makes
 ## Vehicles
 
 * **Cart**: carries up to two chests and a rider.
-* **Wagon**: seats two, with room for a mob in the back.
-* **Plow**: tills the ground behind the horse and can hold a chest.
 
-![A horse pulling a cart loaded with a double chest](https://raw.githubusercontent.com/evanbones/Hold-Your-Horses/stonecutter/images/cart.png) 
+![A horse pulling a cart loaded with a double chest](https://raw.githubusercontent.com/evanbones/Hold-Your-Horses/stonecutter/images/cart.png)
+
+* **Wagon**: seats two, with room for a mob in the back.
 
 ![A player driving a covered wagon](https://raw.githubusercontent.com/evanbones/Hold-Your-Horses/stonecutter/images/wagon.png)
+
+* **Plow**: works the ground behind the horse and can hold a chest. Use a hoe on it to till, a shovel to make paths, or
+  shears to harvest and replant grown crops. With a chest on board, it collects drops and plants the seeds inside.
 
 ![A player plowing a strip of farmland](https://raw.githubusercontent.com/evanbones/Hold-Your-Horses/stonecutter/images/plow.png)
 
@@ -32,7 +35,7 @@ Every vehicle comes in all vanilla wood types, including Pale Oak (26.1+) and Po
 * Jump while standing still to rear.
 * New walking, trotting, galloping, and jumping animations.
 * Steering, trotting, rearing, and each part of the animations can be turned off separately in the config.
-* Optional fixed speed and jump strength for every horse, donkey, and mule.
+* Optional fixed speed, jump strength, and health for every horse, donkey, and mule.
 
 ![A player galloping on a horse](https://raw.githubusercontent.com/evanbones/Hold-Your-Horses/stonecutter/images/gallop.png) 
 

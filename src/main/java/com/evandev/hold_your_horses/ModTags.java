@@ -2,6 +2,7 @@ package com.evandev.hold_your_horses;
 
 import com.evandev.hold_your_horses.entity.VehicleKind;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -29,6 +30,7 @@ public class ModTags {
         public static final TagKey<Item> WAGONS = create("wagons");
         public static final TagKey<Item> PLOWS = create("plows");
         public static final TagKey<Item> VEHICLE_CHESTS = create("vehicle_chests");
+        public static final TagKey<Item> SHEARS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "tools/shear"));
 
         public static TagKey<Item> vehicles(VehicleKind kind) {
             return switch (kind) {

@@ -80,7 +80,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         return switch (kind) {
             case CART -> recipe.pattern("P P").pattern("PPP").pattern("SIS");
             case WAGON -> recipe.define('W', ItemTags.WOOL).pattern("WWW").pattern("PPP").pattern("SIS");
-            case PLOW -> recipe.define('H', ItemTags.HOES).pattern("S S").pattern("PPP").pattern("IHI");
+            case PLOW -> recipe.pattern("S S").pattern("PPP").pattern("III");
         };
     }
 

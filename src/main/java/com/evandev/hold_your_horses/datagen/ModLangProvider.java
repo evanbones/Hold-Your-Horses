@@ -50,10 +50,11 @@ public class ModLangProvider extends FabricLanguageProvider {
         option(lang, "turn_lean", "Lean Into Turns", "Horses lean into turns while trotting and galloping.");
         option(lang, "turn_steps", "Step When Turning", "Horses move their legs when turning on the spot.");
         option(lang, "jump_animation", "Jump Animation", "Horses stretch out and tilt while jumping and falling.");
-        option(lang, "static_horse_stats", "Fixed Horse Stats", "Every horse, donkey and mule gets the same speed and jump strength for its kind instead of random ones. Takes effect when they are next loaded.");
+        option(lang, "static_horse_stats", "Fixed Horse Stats", "Every horse, donkey and mule gets the same speed, jump strength and health for its kind instead of random ones. Takes effect when they are next loaded.");
         for (String animal : new String[]{"horse", "donkey", "mule"}) {
             option(lang, "static_" + animal + "_speed", title(animal) + " Speed", "Movement speed given to every " + animal + " when Fixed Horse Stats is on.");
             option(lang, "static_" + animal + "_jump", title(animal) + " Jump Strength", "Jump strength given to every " + animal + " when Fixed Horse Stats is on.");
+            option(lang, "static_" + animal + "_health", title(animal) + " Health", "Max health given to every " + animal + " when Fixed Horse Stats is on. Vanilla ranges from 15 to 30.");
         }
     }
 

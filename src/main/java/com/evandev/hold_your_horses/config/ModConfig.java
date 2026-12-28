@@ -17,6 +17,8 @@ public class ModConfig {
     public static final double MAX_SPEED = 1.0;
     public static final double MIN_JUMP = 0.1;
     public static final double MAX_JUMP = 2.0;
+    public static final double MIN_HEALTH = 1.0;
+    public static final double MAX_HEALTH = 100.0;
     public static final double MIN_TROT = 0.2;
     public static final double MAX_TROT = 1.0;
     public static final double MIN_MULTIPLIER = 0.25;
@@ -44,10 +46,13 @@ public class ModConfig {
     public boolean staticHorseStats = false;
     public double staticHorseSpeed = 0.3375;
     public double staticHorseJump = 1.0;
+    public double staticHorseHealth = 30.0;
     public double staticDonkeySpeed = 0.175;
     public double staticDonkeyJump = 0.5;
+    public double staticDonkeyHealth = 30.0;
     public double staticMuleSpeed = 0.175;
     public double staticMuleJump = 0.5;
+    public double staticMuleHealth = 30.0;
 
     public static ModConfig get() {
         if (instance == null) load();
@@ -105,8 +110,11 @@ public class ModConfig {
         staticDonkeySpeed = clamp(staticDonkeySpeed, MIN_SPEED, MAX_SPEED);
         staticMuleSpeed = clamp(staticMuleSpeed, MIN_SPEED, MAX_SPEED);
         staticHorseJump = clamp(staticHorseJump, MIN_JUMP, MAX_JUMP);
+        staticHorseHealth = clamp(staticHorseHealth, MIN_HEALTH, MAX_HEALTH);
         staticDonkeyJump = clamp(staticDonkeyJump, MIN_JUMP, MAX_JUMP);
+        staticDonkeyHealth = clamp(staticDonkeyHealth, MIN_HEALTH, MAX_HEALTH);
         staticMuleJump = clamp(staticMuleJump, MIN_JUMP, MAX_JUMP);
+        staticMuleHealth = clamp(staticMuleHealth, MIN_HEALTH, MAX_HEALTH);
     }
 
     private static double clamp(double value, double min, double max) {

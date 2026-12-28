@@ -35,11 +35,35 @@ public class VehicleSounds {
         return SoundEvents.LEASH_KNOT_BREAK;
     }
 
-    public static SoundEvent till() {
-        //? if >=26.3 {
-        //return SoundEvents.HOE_TILL.value();
+    public static SoundEvent work(PlowTool tool) {
+        return switch (tool) {
+            //? if >=26.3 {
+            /*case HOE -> SoundEvents.HOE_TILL.value();
+            case SHOVEL -> SoundEvents.SHOVEL_FLATTEN.value();
+            *///?} else {
+            case HOE -> SoundEvents.HOE_TILL;
+            case SHOVEL -> SoundEvents.SHOVEL_FLATTEN;
+            //?}
+            case SHEARS -> SoundEvents.SHEEP_SHEAR;
+        };
+    }
+
+    public static SoundEvent plant() {
+        //? if >=26.4 {
+        //return SoundEvents.CROP_PLANTED.value();
         //?} else
-        return SoundEvents.HOE_TILL;
+        return SoundEvents.CROP_PLANTED;
+    }
+
+    public static SoundEvent toolBreak() {
+        //? if >=26.1 {
+        //return SoundEvents.ITEM_BREAK.value();
+        //?} else
+        return SoundEvents.ITEM_BREAK;
+    }
+
+    public static SoundEvent fit() {
+        return SoundEvents.ARMOR_EQUIP_IRON.value();
     }
 
     public static SoundEvent unload(Level level, BlockState chest) {

@@ -8,6 +8,7 @@ import com.evandev.hold_your_horses.config.ConfigSync;
 import com.evandev.hold_your_horses.config.ModConfig;
 import com.evandev.hold_your_horses.config.RidingRules;
 import com.evandev.hold_your_horses.horse.StaticHorseStats;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
@@ -26,10 +27,13 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class HoldYourHorsesNeoForge {
 
     public HoldYourHorsesNeoForge(IEventBus eventBus) {
+        DeferredRegister<DataComponentType<?>> components = DeferredRegister.create(BuiltInRegistries.DATA_COMPONENT_TYPE, Constants.MOD_ID);
         DeferredRegister<EntityType<?>> entities = DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, Constants.MOD_ID);
         DeferredRegister<Item> items = DeferredRegister.create(BuiltInRegistries.ITEM, Constants.MOD_ID);
         ModRegistry.ENTITIES.forEach((kind, type) -> entities.register(kind.id, type));
         ModRegistry.ITEMS.forEach(items::register);
+        components.register("plow_tool", () -> ModRegistry.PLOW_TOOL);
+        components.register(eventBus);
         entities.register(eventBus);
         items.register(eventBus);
 
@@ -42,7 +46,7 @@ public class HoldYourHorsesNeoForge {
     }
 
     private void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) ModRegistry.ITEMS.values().forEach(item -> event.accept(item.get()));
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) ModRegistry.ITEMS.values().forEach(item -> event.accept(item.get().getDefaultInstance()));
     }
 
     private void registerPayloads(RegisterPayloadHandlersEvent event) {

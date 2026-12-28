@@ -50,10 +50,13 @@ public class ConfigScreen {
                                 .option(ruled(toggle("static_horse_stats", defaults.staticHorseStats, () -> config.staticHorseStats, value -> config.staticHorseStats = value)))
                                 .option(ruled(speed("static_horse_speed", defaults.staticHorseSpeed, () -> config.staticHorseSpeed, value -> config.staticHorseSpeed = value)))
                                 .option(ruled(jump("static_horse_jump", defaults.staticHorseJump, () -> config.staticHorseJump, value -> config.staticHorseJump = value)))
+                                .option(ruled(number("static_horse_health", defaults.staticHorseHealth, ModConfig.MIN_HEALTH, ModConfig.MAX_HEALTH, () -> config.staticHorseHealth, value -> config.staticHorseHealth = value)))
                                 .option(ruled(speed("static_donkey_speed", defaults.staticDonkeySpeed, () -> config.staticDonkeySpeed, value -> config.staticDonkeySpeed = value)))
                                 .option(ruled(jump("static_donkey_jump", defaults.staticDonkeyJump, () -> config.staticDonkeyJump, value -> config.staticDonkeyJump = value)))
+                                .option(ruled(number("static_donkey_health", defaults.staticDonkeyHealth, ModConfig.MIN_HEALTH, ModConfig.MAX_HEALTH, () -> config.staticDonkeyHealth, value -> config.staticDonkeyHealth = value)))
                                 .option(ruled(speed("static_mule_speed", defaults.staticMuleSpeed, () -> config.staticMuleSpeed, value -> config.staticMuleSpeed = value)))
                                 .option(ruled(jump("static_mule_jump", defaults.staticMuleJump, () -> config.staticMuleJump, value -> config.staticMuleJump = value)))
+                                .option(ruled(number("static_mule_health", defaults.staticMuleHealth, ModConfig.MIN_HEALTH, ModConfig.MAX_HEALTH, () -> config.staticMuleHealth, value -> config.staticMuleHealth = value)))
                                 .build())
                         .build())
                 .save(() -> {

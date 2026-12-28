@@ -23,13 +23,14 @@ public class HoldYourHorsesFabric implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Constants.id("plow_tool"), ModRegistry.PLOW_TOOL);
         ModRegistry.ENTITIES.forEach((kind, type) -> Registry.register(BuiltInRegistries.ENTITY_TYPE, Constants.id(kind.id), type.get()));
         ModRegistry.ITEMS.forEach((name, item) -> Registry.register(BuiltInRegistries.ITEM, Constants.id(name), item.get()));
 
         //? if >=26.1 {
-        //CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(content -> ModRegistry.ITEMS.values().forEach(item -> content.accept(item.get())));
+        //CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(content -> ModRegistry.ITEMS.values().forEach(item -> content.accept(item.get().getDefaultInstance())));
         //?} else
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(content -> ModRegistry.ITEMS.values().forEach(item -> content.accept(item.get())));
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(content -> ModRegistry.ITEMS.values().forEach(item -> content.accept(item.get().getDefaultInstance())));
 
         ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> StaticHorseStats.onEntityLoaded(entity));
 

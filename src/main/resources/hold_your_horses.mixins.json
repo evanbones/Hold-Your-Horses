@@ -9,6 +9,7 @@
     "BodyRotationControlMixin",
     "EntityMixin",
     "LivingEntityAccessor",
+    "LivingEntityMixin",
     "MobMixin",
     "MoveControlMixin",
     "WaterAvoidingRandomStrollGoalMixin"

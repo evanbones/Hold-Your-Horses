@@ -3,9 +3,6 @@
   "category": "equipment",
   "group": "plow",
   "key": {
-    "H": {
-      "tag": "minecraft:hoes"
-    },
     "I": {
       "tag": "c:ingots/iron"
     },
@@ -19,7 +16,7 @@
   "pattern": [
     "S S",
     "PPP",
-    "IHI"
+    "III"
   ],
   "result": {
     "count": 1,

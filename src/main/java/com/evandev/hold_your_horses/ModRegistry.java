@@ -3,6 +3,7 @@ package com.evandev.hold_your_horses;
 import com.evandev.hold_your_horses.entity.HitchedVehicle;
 import com.evandev.hold_your_horses.entity.VehicleKind;
 import com.evandev.hold_your_horses.item.VehicleItem;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 //? if >=26.1 {
 /*import net.minecraft.core.registries.Registries;
@@ -12,6 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.ItemContainerContents;
 
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
@@ -30,6 +32,9 @@ public class ModRegistry {
     );
     public static final Map<String, Supplier<VehicleItem>> ITEMS = new LinkedHashMap<>();
     public static final Map<VehicleKind, Supplier<EntityType<HitchedVehicle>>> ENTITIES = new EnumMap<>(VehicleKind.class);
+
+    public static final DataComponentType<ItemContainerContents> PLOW_TOOL = DataComponentType.<ItemContainerContents>builder()
+            .persistent(ItemContainerContents.CODEC).networkSynchronized(ItemContainerContents.STREAM_CODEC).cacheEncoding().build();
 
     static {
         for (VehicleKind kind : VehicleKind.values()) {
