@@ -18,6 +18,9 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
     private static final List<String> PLOWABLE = List.of("grass_block", "dirt", "coarse_dirt", "rooted_dirt", "dirt_path", "podzol", "mycelium");
     private static final List<String> CLEARED = List.of("short_grass", "fern", "tall_grass", "large_fern", "dead_bush");
     private static final List<String> NEWER_CLEARED = List.of("bush", "leaf_litter", "short_dry_grass", "tall_dry_grass", "firefly_bush", "wildflowers");
+    private static final List<String> MODDED_CLEARED = List.of("nomansland:oat_grass", "nomansland:grass_sprouts", "nomansland:frosted_grass", "nomansland:dried_grass",
+            "nomansland:short_beachgrass", "nomansland:tall_beachgrass", "nomansland:fiddlehead", "nomansland:mycelium_sprouts", "nomansland:mycelium_growths",
+            "environmental:giant_tall_grass", "environmental:mycelium_sprouts");
 
     public ModBlockTagProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries);
@@ -36,6 +39,7 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
         CLEARED.forEach(name -> cleared.add(key(name)));
         cleared.forceAddTag(BlockTags.FLOWERS);
         NEWER_CLEARED.forEach(name -> cleared.addOptional(key(name)));
+        MODDED_CLEARED.forEach(id -> cleared.addOptional(ResourceKey.create(Registries.BLOCK, ResourceLocation.parse(id))));
     }
 
     private static ResourceKey<Block> key(String name) {

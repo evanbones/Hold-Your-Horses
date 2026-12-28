@@ -13,7 +13,7 @@ Hold Your Horses adds carts, wagons and plows for your horses to pull, and makes
 
 ![A horse pulling a cart loaded with a double chest](https://raw.githubusercontent.com/evanbones/Hold-Your-Horses/stonecutter/images/cart.png)
 
-* **Wagon**: seats two, with room for a mob in the back.
+* **Wagon**: carries up to four players and mobs.
 
 ![A player driving a covered wagon](https://raw.githubusercontent.com/evanbones/Hold-Your-Horses/stonecutter/images/wagon.png)
 
